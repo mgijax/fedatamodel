@@ -88,7 +88,7 @@ public class MarkerGridHeading{
     }
 
     @OneToMany(targetEntity=MarkerGridHeadingTerm.class)
-    @BatchSize(size=10)
+    //@BatchSize(size=10)
     @JoinColumn(name="heading_key")
     public List<MarkerGridHeadingTerm> getHeadingTerms() {
 	return headingTerms;

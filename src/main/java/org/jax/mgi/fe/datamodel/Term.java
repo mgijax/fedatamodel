@@ -137,7 +137,7 @@ public class Term {
 	joinColumns=@JoinColumn(name="term_key"),
 	inverseJoinColumns=@JoinColumn(name="heading_key")
 	)
-    @BatchSize(size=100)
+    //@BatchSize(size=100)
     @OrderBy("heading_abbreviation")
     public List<MarkerGridHeading> getGridHeadings() {
 	return gridHeadings;

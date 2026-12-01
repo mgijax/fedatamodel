@@ -65,7 +65,7 @@ public class Strain {
 
 	@OneToMany (targetEntity=StrainCollection.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("collection")
 	public List<StrainCollection> getCollections() {
 		return collections;
@@ -101,7 +101,7 @@ public class Strain {
 
 	@OneToMany (targetEntity=StrainDisease.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
     public List<StrainDisease> getDiseases() {
 		return diseases;
@@ -136,7 +136,7 @@ public class Strain {
 
 	@OneToMany (targetEntity=StrainGenotype.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
     public List<StrainGenotype> getGenotypes() {
 		return genotypes;
@@ -161,7 +161,7 @@ public class Strain {
 	 */
 	@OneToMany (targetEntity=StrainGridCell.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	@OrderBy("sequenceNum")
 	public List<StrainGridCell> getGridCells() {
 		return gridCells;
@@ -169,7 +169,7 @@ public class Strain {
 
 	@OneToMany (targetEntity=StrainID.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
 	public List<StrainID> getIds() {
 		return ids;
@@ -177,7 +177,7 @@ public class Strain {
 
 	@OneToMany (targetEntity=StrainImsrData.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("imsrID")
     public List<StrainImsrData> getImsrData() {
 		return imsrData;
@@ -200,7 +200,7 @@ public class Strain {
 
 	@OneToMany (targetEntity=StrainMpdData.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("mpdID")
     public List<StrainMpdData> getMpdData() {
 		return mpdData;
@@ -208,7 +208,7 @@ public class Strain {
 
     @OneToMany (targetEntity=StrainMutation.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
     public List<StrainMutation> getMutations() {
 		return mutations;
@@ -238,7 +238,7 @@ public class Strain {
 	
 	@OneToMany (targetEntity=StrainQTL.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
     public List<StrainQTL> getQtls() {
 		return qtls;
@@ -246,7 +246,7 @@ public class Strain {
 
 	@OneToMany (fetch=FetchType.LAZY)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	public List<StrainReferenceAssociation> getReferenceAssociations() {
 		return referenceAssociations;
 	}
@@ -297,7 +297,7 @@ public class Strain {
 	
 	@OneToMany (targetEntity=StrainSnpRow.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequence_num")
     public List<StrainSnpRow> getSnpRows() {
 		return snpRows;
@@ -305,7 +305,7 @@ public class Strain {
 
 	@OneToMany (targetEntity=StrainAttribute.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
     public List<StrainAttribute> getStrainAttributes() {
 		return strainAttributes;
@@ -319,7 +319,7 @@ public class Strain {
 
 	@OneToMany (targetEntity=StrainSynonym.class)
 	@JoinColumn(name="strain_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
     public List<StrainSynonym> getStrainSynonyms() {
 		return strainSynonyms;

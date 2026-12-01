@@ -39,7 +39,7 @@ public class MarkerGridCell {
 
     @ManyToOne(targetEntity=MarkerGridHeading.class)
     @JoinColumn(name="heading_key")
-    @BatchSize(size=1)
+    //@BatchSize(size=1)
     public MarkerGridHeading getGridHeading() {
 	return gridHeading;
     }

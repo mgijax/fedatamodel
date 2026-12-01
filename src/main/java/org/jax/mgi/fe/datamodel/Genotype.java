@@ -228,7 +228,7 @@ public class Genotype implements Comparable<Genotype>
 		joinColumns=@JoinColumn(name="genotype_key"),
 		inverseJoinColumns=@JoinColumn(name="allele_key")
 		)
-	@BatchSize(size=15)
+	//@BatchSize(size=15)
 	@OrderBy("symbol")
 	public List<Allele> getAlleles() {
 		return alleles;

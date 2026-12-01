@@ -173,7 +173,7 @@ public class Allele implements RecombinaseEntity {
 	}
 
 	@OneToMany (targetEntity=PhenoTableSystem.class)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@JoinColumn(name="allele_key")
 	@OrderBy("systemSeq")
 	public List<PhenoTableSystem> getPhenoTableSystems() {
@@ -181,7 +181,7 @@ public class Allele implements RecombinaseEntity {
 	}
 
 	@OneToMany (targetEntity=AlleleIncidentalMutation.class)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="allele_key")
 	public List<AlleleIncidentalMutation> getIncidentalMutations() {
 		return incidentalMutations;
@@ -194,7 +194,7 @@ public class Allele implements RecombinaseEntity {
 
 
 	@OneToMany (targetEntity=AlleleSummarySystem.class)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="allele_key")
 	@OrderBy("system")
 	public List<AlleleSummarySystem> getSummarySystems() {
@@ -202,7 +202,7 @@ public class Allele implements RecombinaseEntity {
 	}
 
 	@OneToMany (targetEntity=AlleleSummaryDisease.class)
-	@BatchSize(size=200)
+	//@BatchSize(size=200)
 	@JoinColumn(name="allele_key")
 	@OrderBy("disease")
 	public List<AlleleSummaryDisease> getSummaryDiseases() {
@@ -217,7 +217,7 @@ public class Allele implements RecombinaseEntity {
 
     @OneToMany(targetEntity=AlleleSystem.class, fetch=FetchType.LAZY)
     @JoinColumn (name="allele_key")
-    @BatchSize(size=50)
+    //@BatchSize(size=50)
     public List<AlleleSystem> getAlleleSystems() {
         return alleleSystems;
     }
@@ -336,7 +336,7 @@ public class Allele implements RecombinaseEntity {
     }
 
     @OneToMany (fetch=FetchType.LAZY)
-    @BatchSize(size=100)
+    //@BatchSize(size=100)
 	@JoinColumn(name="allele_key")
     public List<AlleleGenotypeAssociation> getGenotypeAssociations() {
 		return genotypeAssociations;
@@ -734,7 +734,7 @@ public class Allele implements RecombinaseEntity {
 
     @OneToMany (fetch=FetchType.LAZY)
     @JoinColumn(name="allele_key")
-    @BatchSize(size=300)
+    //@BatchSize(size=300)
     public List<AlleleReferenceAssociation> getReferenceAssociations() {
         return referenceAssociations;
     }
@@ -743,7 +743,7 @@ public class Allele implements RecombinaseEntity {
      * Diseases to be displayed on the allele phenotable summary (the grid)
      */
 	@OneToMany (targetEntity=DiseaseTableDisease.class)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@JoinColumn(name="allele_key")
 	@OrderBy("diseaseSeq")
     @Filter(
@@ -786,7 +786,7 @@ public class Allele implements RecombinaseEntity {
 	}
 
 	@OneToMany(targetEntity=AlleleCellLine.class)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="allele_key")
 	@OrderBy("sequenceNum")
 	public List<AlleleCellLine> getAlleleCellLines() {
@@ -794,7 +794,7 @@ public class Allele implements RecombinaseEntity {
 	}
 
 	@OneToMany(targetEntity=RecombinaseAffectedCellType.class)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="allele_key")
 	@OrderBy("cell_type_header")
 	public List<RecombinaseAffectedCellType> getAffectedCellTypes() {
@@ -811,7 +811,7 @@ public class Allele implements RecombinaseEntity {
 	}
 
 	@OneToMany(targetEntity=AlleleMutation.class)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="allele_key")
 	@OrderBy("mutation")
 	public List<AlleleMutation> getAlleleMutations() {
@@ -819,7 +819,7 @@ public class Allele implements RecombinaseEntity {
 	}
 
 	@OneToMany(targetEntity=PhenoTableGenotype.class)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="allele_key")
     @OrderBy("genotypeSeq")
     public List<PhenoTableGenotype> getPhenoTableGenotypeAssociations() {
@@ -827,7 +827,7 @@ public class Allele implements RecombinaseEntity {
     }
 
 	@OneToMany(targetEntity=DiseaseTableGenotype.class)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@JoinColumn(name="allele_key")
     @OrderBy("genotypeSeq")
     public List<DiseaseTableGenotype> getDiseaseTableGenotypeAssociations() {
@@ -848,14 +848,14 @@ public class Allele implements RecombinaseEntity {
 	joinColumns=@JoinColumn(name="allele_key"),
         inverseJoinColumns=@JoinColumn(name="marker_key")
 	)
-    @BatchSize(size=200)
+    //@BatchSize(size=200)
     @OrderBy("symbol")
     public List<Marker> getMarkers() {
 	return markers;
     }
 
     @OneToMany (fetch=FetchType.LAZY)
-    @BatchSize(size=100)
+    //@BatchSize(size=100)
     @JoinColumn(name="allele_key")
     public List<AlleleSequenceAssociation> getSequenceAssociations() {
 	return sequenceAssociations;
@@ -919,7 +919,7 @@ public class Allele implements RecombinaseEntity {
     @OneToMany (targetEntity=AlleleSynonym.class)
     @JoinColumn(name="allele_key")
     @OrderBy("synonym")
-    @BatchSize(size=300)
+    //@BatchSize(size=300)
     public List<AlleleSynonym> getSynonyms() {
         return synonyms;
     }

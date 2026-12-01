@@ -43,7 +43,7 @@ public class StrainSnpRow {
 	
 	@OneToMany (targetEntity=StrainSnpCell.class)
 	@JoinColumn(name="row_key")
-	@BatchSize(size=25)
+	//@BatchSize(size=25)
 	@OrderBy("sequence_num")
 	public List<StrainSnpCell> getCells() {
 		return cells;

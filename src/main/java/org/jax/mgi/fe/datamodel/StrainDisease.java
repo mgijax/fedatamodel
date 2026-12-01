@@ -47,7 +47,7 @@ public class StrainDisease {
 
 	@OneToMany (targetEntity=StrainDiseaseToGenotype.class)
 	@JoinColumn(name="strain_disease_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
 	public List<StrainDiseaseToGenotype> getJoinedGenotypes() {
 		return joinedGenotypes;

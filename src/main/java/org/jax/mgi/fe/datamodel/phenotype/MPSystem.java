@@ -44,7 +44,7 @@ public class MPSystem {
 	}
 	
 	@OneToMany (targetEntity=MPTerm.class,fetch=FetchType.EAGER)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="mp_system_key")
 	@OrderBy("termSeq")
 	public List<MPTerm> getTerms() {

@@ -156,7 +156,7 @@ public class AlleleSystem implements RecombinaseEntity {
      */
 	@OneToMany (targetEntity=RecombinaseSystemStructure.class)
     @JoinColumn(name="allele_system_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
     public List<RecombinaseSystemStructure> getRecombinaseSystemStructures() {
         return recombinaseSystemStructures;
     }

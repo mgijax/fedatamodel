@@ -43,7 +43,7 @@ public class DiseaseGroup {
 
 	@OneToMany (targetEntity=DiseaseRow.class)
 	@JoinColumn (name="disease_group_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy ("sequenceNum")
 	public List<DiseaseRow> getDiseaseRows() {
 		return diseaseRows;
@@ -51,7 +51,7 @@ public class DiseaseGroup {
 
 	@OneToMany (targetEntity=DiseaseGroupRow.class)
 	@JoinColumn (name="disease_group_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy ("annotatedDisease")
 	public List<DiseaseGroupRow> getDiseaseGroupRows() {
 		return diseaseGroupRows;

@@ -39,7 +39,7 @@ public class MarkerID extends AccessionID {
 
 	@OneToMany(targetEntity=MarkerIDOtherMarker.class)
 	@JoinColumn(name="marker_id_key")
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@OrderBy("symbol")
 	public List<MarkerIDOtherMarker> getOtherMarkers() {
 		return otherMarkers;

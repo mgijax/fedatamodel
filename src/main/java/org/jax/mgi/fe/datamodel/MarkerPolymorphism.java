@@ -37,7 +37,7 @@ public class MarkerPolymorphism {
 	
 	@OneToMany (targetEntity=MarkerPolymorphismAllele.class)
 	@JoinColumn(name="polymorphism_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
 	public List<MarkerPolymorphismAllele> getAlleles() {
 		return alleles;

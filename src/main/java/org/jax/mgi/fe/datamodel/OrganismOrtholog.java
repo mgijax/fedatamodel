@@ -46,7 +46,7 @@ public class OrganismOrtholog {
 			joinColumns=@JoinColumn(name="cluster_organism_key"),
 			inverseJoinColumns=@JoinColumn(name="marker_key")
 			)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	public List<Marker> getMarkers() {
 		return markers;
 	}

@@ -50,7 +50,7 @@ public class ProbeReferenceAssociation {
     // ================= Getters and Setters ===================== //
 
 	@OneToMany (targetEntity=ProbeAlias.class)
-	@BatchSize(size=20)
+	//@BatchSize(size=20)
 	@JoinColumn(name="probe_reference_key")
     @OrderBy("sequenceNum")
 	public List<ProbeAlias> getAliases() {
@@ -91,7 +91,7 @@ public class ProbeReferenceAssociation {
     }
 
 	@OneToMany (targetEntity=ProbePolymorphism.class)
-	@BatchSize(size=20)
+	//@BatchSize(size=20)
 	@JoinColumn(name="probe_reference_key")
     @OrderBy("sequenceNum")
 	public List<ProbePolymorphism> getProbePolymorphisms() {
@@ -105,7 +105,7 @@ public class ProbeReferenceAssociation {
 	}
 
 	@OneToMany (targetEntity=ProbeSequence.class)
-	@BatchSize(size=20)
+	//@BatchSize(size=20)
 	@JoinColumn(name="probe_reference_key")
     @OrderBy("sequenceID")
 	public List<ProbeSequence> getProbeSequences() {

@@ -208,7 +208,7 @@ public class Antibody {
 	joinColumns=@JoinColumn(name="antibody_key"),
 	inverseJoinColumns=@JoinColumn(name="marker_key")
 	)
-    @BatchSize(size=200)
+    //@BatchSize(size=200)
     @OrderBy("symbol")
     public List<Marker> getMarkers() {
 	return markers;
@@ -261,7 +261,7 @@ public class Antibody {
 	inverseJoinColumns=@JoinColumn(name="reference_key")
 	)
     @SQLJoinTableRestriction("qualifier = 'Related'")
-    @BatchSize(size = 200)
+    //@BatchSize(size = 200)
     @OrderBy("year, jnumNumeric")
     public List<Reference> getRelatedReferences() {
         return relatedReferences;
@@ -276,7 +276,7 @@ public class Antibody {
 	inverseJoinColumns=@JoinColumn(name="reference_key")
 	)
     @SQLJoinTableRestriction("qualifier = 'Primary'")
-    @BatchSize(size = 10)
+    //@BatchSize(size = 10)
     @OrderBy("year, jnumNumeric")
     public List<Reference> getPrimaryReferences() {
         return primaryReferences;

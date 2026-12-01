@@ -122,14 +122,14 @@ public class GelLane {
 	}
 
 	@OneToMany(targetEntity=GelLaneStructure.class)
-	@BatchSize(size=50)
+	//@BatchSize(size=50)
 	@JoinColumn(name="gellane_key")
     @OrderBy("structureSeq")
     public List<GelLaneStructure> getStructures() {
         return this.structures;
     }
 	@OneToMany(targetEntity=GelBand.class)
-	@BatchSize(size=50)
+	//@BatchSize(size=50)
 	@JoinColumn(name="gellane_key")
     @OrderBy("rowSeq")
     public List<GelBand> getBands() {

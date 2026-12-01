@@ -153,7 +153,7 @@ public class AlleleRelatedMarker {
     }
 
     @OneToMany(targetEntity=AlleleRelatedMarkerProperty.class)
-    @BatchSize(size=250)
+    //@BatchSize(size=250)
     @JoinColumn(name="arm_key")
     @OrderBy("sequenceNum")
     public List<AlleleRelatedMarkerProperty> getProperties() {

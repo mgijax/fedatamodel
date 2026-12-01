@@ -56,7 +56,7 @@ public class PhenoTableSystem {
 	}
 
 	@OneToMany (targetEntity=PhenoTableTerm.class)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@JoinColumn(name="phenotable_system_key")
 	@OrderBy("termSeq")
 	public List<PhenoTableTerm> getPhenoTableTerms() {
@@ -64,7 +64,7 @@ public class PhenoTableSystem {
 		return phenoTableTerms;
 	}
 	@OneToMany (targetEntity=PhenoTableSystemCell.class,fetch=FetchType.EAGER)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="phenotable_system_key")
 	@OrderBy("cellSeq")
 	public List<PhenoTableSystemCell> getCells() {

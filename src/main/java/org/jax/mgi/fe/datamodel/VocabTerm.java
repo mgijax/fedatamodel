@@ -210,7 +210,7 @@ public class VocabTerm implements Serializable{
 	
 	@OneToMany (targetEntity=DiseaseModel.class)
     @JoinColumn(name="disease_id", referencedColumnName="primary_id")
-    @BatchSize(size=500)
+    //@BatchSize(size=500)
 	@Filter(
 			name = "termDiseaseModelExcludeNots",
 			condition = "is_not_model = 0"
@@ -224,7 +224,7 @@ public class VocabTerm implements Serializable{
 		joinColumns=@JoinColumn(name="term_key"),
 		inverseJoinColumns=@JoinColumn(name="marker_key")
 		)
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	public List<Marker> getAssociatedMarkers() {
 		if (associatedMarkers.size() > 0) {
 		    Collections.sort(associatedMarkers,
@@ -279,7 +279,7 @@ public class VocabTerm implements Serializable{
 		joinColumns=@JoinColumn(name="emapa_term_key"),
 		inverseJoinColumns=@JoinColumn(name="emaps_child_term_key")
 		)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
 	public List<VocabTerm> getEmapsChildren() {
 		return this.emapsChildren;
@@ -290,7 +290,7 @@ public class VocabTerm implements Serializable{
 		joinColumns=@JoinColumn(name="term_key"),
 		inverseJoinColumns=@JoinColumn(name="child_term_key")
 		)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
 	public List<VocabTerm> getChildren() {
 		return this.children;
@@ -301,7 +301,7 @@ public class VocabTerm implements Serializable{
 		joinColumns=@JoinColumn(name="term_key"),
 		inverseJoinColumns=@JoinColumn(name="sibling_term_key")
 		)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
 	public List<VocabTerm> getSiblings() {
 		return this.siblings;
@@ -312,7 +312,7 @@ public class VocabTerm implements Serializable{
 	 */
 	@OneToMany(targetEntity=VocabChild.class)
 	@JoinColumn(name="child_term_key", referencedColumnName="term_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	public List<VocabChild> getParentEdges() {
 		return parentEdges;
 	}

@@ -70,7 +70,7 @@ public class MPAnnotation {
 
 	@OneToMany(targetEntity=MPAnnotationReference.class)
 	@JoinColumn(name="mp_annotation_key")
-	@BatchSize(size=20)
+	//@BatchSize(size=20)
 	@OrderBy("sequence_num")
 	public List<MPAnnotationReference> getMpReferences() {
 		return mpReferences;
@@ -81,7 +81,7 @@ public class MPAnnotation {
 		joinColumns=@JoinColumn(name="mp_annotation_key"),
 		inverseJoinColumns=@JoinColumn(name="term_key")
 		)
-	@BatchSize(size=10)
+	//@BatchSize(size=10)
 	@OrderBy("sequence_num")
 	public List<Term> getHeaders() {
 		return this.headers;

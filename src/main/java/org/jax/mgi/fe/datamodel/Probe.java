@@ -269,7 +269,7 @@ public class Probe {
 	}
 
 	@OneToMany (targetEntity=ProbeRelative.class)
-	@BatchSize(size=20)
+	//@BatchSize(size=20)
 	@JoinColumn(name="probe_key")
     @OrderBy("sequenceNum")
 	public List<ProbeRelative> getRelatives() {
@@ -277,7 +277,7 @@ public class Probe {
 	}
 
 	@OneToMany (targetEntity=ProbeReferenceAssociation.class)
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	@JoinColumn(name="probe_key")
 	public List<ProbeReferenceAssociation> getReferenceAssociations() {
 		return referenceAssociations;
@@ -287,14 +287,14 @@ public class Probe {
 	@JoinTable (name="probe_to_reference",
 		joinColumns=@JoinColumn(name="probe_key"),
 		inverseJoinColumns=@JoinColumn(name="reference_key") )
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	@OrderBy("year, jnumNumeric")
 	public List<Reference> getReferences() {
 		return references;
 	}
 
 	@OneToMany (targetEntity=ProbeMarkerAssociation.class)
-	@BatchSize(size=200)
+	//@BatchSize(size=200)
 	@JoinColumn(name="probe_key")
     public List<ProbeMarkerAssociation> getMarkerAssociations() {
 		return markerAssociations;

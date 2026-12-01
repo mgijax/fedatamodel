@@ -479,7 +479,7 @@ public class Marker {
 	 */
 	@OneToMany (targetEntity=Allele.class)
 	@JoinColumn(name="driver_key")
-	@BatchSize(size=50)
+	//@BatchSize(size=50)
 	@OrderBy("symbol")
 	public List<Allele> getDrivenAlleles() {
 		return drivenAlleles;
@@ -555,7 +555,7 @@ public class Marker {
 	
 	@OneToOne (targetEntity=MarkerFlags.class)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=1)
+	//@BatchSize(size=1)
 	public MarkerFlags getFlags() {
 		return flags;
 	}
@@ -566,7 +566,7 @@ public class Marker {
 
 	@OneToMany (targetEntity=MarkerPolymorphism.class)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
 	public List<MarkerPolymorphism> getPolymorphisms() {
 		return polymorphisms;
@@ -585,7 +585,7 @@ public class Marker {
 	
 	@OneToMany (targetEntity=StrainMarker.class)
 	@JoinColumn(name="canonical_marker_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequence_num")
 	public List<StrainMarker> getStrainMarkers() {
 		return strainMarkers;
@@ -595,7 +595,7 @@ public class Marker {
 	 */
 	@OneToMany (targetEntity=MarkerQtlExperiment.class)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=70)
+	//@BatchSize(size=70)
 	@OrderBy("sequenceNum")
 	public List<MarkerQtlExperiment> getQtlExperiments() {
 		return qtlExperiments;
@@ -605,7 +605,7 @@ public class Marker {
 	 */
 	@OneToMany (targetEntity=MarkerProbeset.class)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=50)
+	//@BatchSize(size=50)
 	@OrderBy("probesetID")
 	public List<MarkerProbeset> getProbesets() {
 		return probesets;
@@ -616,14 +616,14 @@ public class Marker {
 	 * extend the base association class.
 	 */
 	@OneToMany (targetEntity=MarkerAlleleAssociation.class)
-	@BatchSize(size=200)
+	//@BatchSize(size=200)
 	@JoinColumn(name="marker_key")
 	public List<MarkerAlleleAssociation> getAlleleAssociations() {
 		return alleleAssociations;
 	}
 
 	@OneToMany (targetEntity=MarkerIncidentalMutation.class)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="marker_key")
 	public List<MarkerIncidentalMutation> getIncidentalMutations() {
 		return incidentalMutations;
@@ -657,7 +657,7 @@ public class Marker {
 	joinColumns=@JoinColumn(name="marker_key"),
 	inverseJoinColumns=@JoinColumn(name="annotation_key")
 			)
-	@BatchSize(size=200)
+	//@BatchSize(size=200)
 	@OrderBy("dagName, term")
 	public List<Annotation> getAnnotations() {
 		return annotations;
@@ -711,7 +711,7 @@ public class Marker {
 	 */
 	@OneToMany (targetEntity=MarkerBiotypeConflict.class)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=20)
+	//@BatchSize(size=20)
 	@OrderBy("sequenceNum")
 	public List<MarkerBiotypeConflict> getBiotypeConflicts() {
 		return biotypeConflicts;
@@ -901,7 +901,7 @@ public class Marker {
 	 * base count set item class.
 	 */
 	@OneToMany (targetEntity=MarkerCountSetItem.class)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@JoinColumn(name="marker_key")
 	@OrderBy("sequenceNum")
 	public List<MarkerCountSetItem> getCountSetItems() {
@@ -978,7 +978,7 @@ public class Marker {
 
 	@OneToMany (fetch=FetchType.LAZY)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	public List<ExpressionAssay> getExpressionAssays() {
 		return expressionAssays;
 	}
@@ -1077,7 +1077,7 @@ public class Marker {
 	 */
 	@OneToMany (targetEntity=MarkerID.class)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
 	public List<MarkerID> getIds() {
 		return ids;
@@ -1103,7 +1103,7 @@ public class Marker {
 	@OneToMany (targetEntity=MarkerLocation.class,fetch=FetchType.LAZY)
 	@JoinColumn(name="marker_key")
 	@OrderBy("sequenceNum")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	public List<MarkerLocation> getLocations() {
 		return locations;
 	}
@@ -1141,7 +1141,7 @@ public class Marker {
 	@OneToMany (targetEntity=MarkerTissueCount.class)
 	@JoinColumn(name="marker_key")
 	@OrderBy("sequenceNum")
-	@BatchSize(size=200)
+	//@BatchSize(size=200)
 	public List<MarkerTissueCount> getMarkerTissueCounts() {
 		return markerTissueCounts;
 	}
@@ -1182,7 +1182,7 @@ public class Marker {
 	 * This object extends the note class.
 	 */
 	@OneToMany (targetEntity=MarkerNote.class)
-	@BatchSize(size=50)
+	//@BatchSize(size=50)
 	@JoinColumn(name="marker_key")
 	public List<MarkerNote> getNotes() {
 		return notes;
@@ -1220,7 +1220,7 @@ public class Marker {
 		joinColumns = @JoinColumn( name="marker_key"),
 		inverseJoinColumns = @JoinColumn( name="disease_row_key")
 	)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	public List<DiseaseRow> getDiseaseRows() {
 		return diseaseRows;
 	}
@@ -1231,7 +1231,7 @@ public class Marker {
 	
 	@OneToMany(targetEntity=MPGenotype.class, fetch=FetchType.LAZY)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=200)
+	//@BatchSize(size=200)
 	@OrderBy("sequence_num")
 	public List<MPGenotype> getMpGenotypes() {
 		return mpGenotypes;
@@ -1557,7 +1557,7 @@ public class Marker {
 	 */
 	@OneToMany (targetEntity=MarkerGridCell.class)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	@OrderBy("sequenceNum")
 	public List<MarkerGridCell> getGridCells() {
 		return gridCells;
@@ -1567,7 +1567,7 @@ public class Marker {
 	 */
 	@OneToMany (targetEntity=MarkerGridGoNd.class)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	public List<MarkerGridGoNd> getGoNdRecords() {
 		return goNdRecords;
 	}
@@ -1874,7 +1874,7 @@ public class Marker {
 	 */
 	@OneToMany (fetch=FetchType.LAZY)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	public List<MarkerReferenceAssociation> getReferenceAssociations() {
 		return referenceAssociations;
 	}
@@ -1889,7 +1889,7 @@ public class Marker {
 	joinColumns=@JoinColumn(name="marker_key"),
 	inverseJoinColumns=@JoinColumn(name="reference_key")
 			)
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	@OrderBy("year, jnumNumeric")
 	@FilterJoinTable(
 			name = "markerDetailRefs",
@@ -1940,7 +1940,7 @@ public class Marker {
 	 */
 	@OneToMany (targetEntity=MarkerSequenceAssociation.class)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=200)
+	//@BatchSize(size=200)
 	@Filter(
 			// enable this filter to only bring back protein sequences
 			name = "onlyProteinSequences",
@@ -2057,7 +2057,7 @@ public class Marker {
 
 	@OneToMany (targetEntity=MarkerSynonym.class)
 	@JoinColumn(name="marker_key")
-	@BatchSize(size=50)
+	//@BatchSize(size=50)
 	@OrderBy("synonym")
 	public List<MarkerSynonym> getSynonyms() {
 		return synonyms;

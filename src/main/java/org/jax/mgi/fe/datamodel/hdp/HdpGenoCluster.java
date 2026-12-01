@@ -69,7 +69,7 @@ public class HdpGenoCluster {
             joinColumns=@JoinColumn(name="hdp_genocluster_key"),
             inverseJoinColumns=@JoinColumn(name="genotype_key")
             )
-	@BatchSize (size=250)
+	//@BatchSize (size=250)
 	public List<Genotype> getGenotypes()
 	{
 		return genotypes;
@@ -105,7 +105,7 @@ public class HdpGenoCluster {
 	 *  annot key 1013 is phenotypic human marker to disease
 	 */
 	@SQLRestriction("annotation_type IN (1005) AND term_type = 'term'")
-	@BatchSize (size=200)
+	//@BatchSize (size=200)
 	public List<HdpGenoClusterAnnotation> getDiseases() {
 		return diseases;
 	}
@@ -119,7 +119,7 @@ public class HdpGenoCluster {
 	@JoinColumn(name="hdp_genocluster_key")
 	// annot key 1002 is MP -> genotype
 	@SQLRestriction("annotation_type = 1002 AND term_type='term'" )
-	@BatchSize (size=200)
+	//@BatchSize (size=200)
 	public List<HdpGenoClusterAnnotation> getMpTerms() {
 		return mpTerms;
 	}

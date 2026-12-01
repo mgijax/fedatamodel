@@ -226,7 +226,7 @@ public class Sequence {
 
 	@OneToMany (targetEntity=SequenceLocation.class)
     @JoinColumn(name="sequence_key")
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
     @OrderBy("sequenceNum")
 	public List<SequenceLocation> getLocations() {
 		return locations;

@@ -33,7 +33,7 @@ public class StrainGridPopupCell {
 
     @ManyToOne(targetEntity=StrainGridPopupColumn.class)
     @JoinColumn(name="column_key")
-    @BatchSize(size=1)
+    //@BatchSize(size=1)
 	public StrainGridPopupColumn getColumn() {
 		return column;
 	}
@@ -45,7 +45,7 @@ public class StrainGridPopupCell {
 
 	@ManyToOne(targetEntity=StrainGridPopupRow.class)
     @JoinColumn(name="row_key")
-    @BatchSize(size=1)
+    //@BatchSize(size=1)
 	public StrainGridPopupRow getRow() {
 		return row;
 	}

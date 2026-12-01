@@ -71,7 +71,7 @@ public class DiseaseTableDisease {
 	}
 
 	@OneToMany (targetEntity=DiseaseTableDiseaseCell.class,fetch=FetchType.EAGER)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="diseasetable_disease_key")
 	@OrderBy("cellSeq")
 	public List<DiseaseTableDiseaseCell> getCells() {

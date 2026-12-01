@@ -189,7 +189,7 @@ public class ExpressionAssay {
 	}
 
 	@OneToMany(targetEntity=AssaySpecimen.class)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@JoinColumn(name="assay_key")
     @OrderBy("specimenSeq")
     public List<AssaySpecimen> getAssaySpecimens() {
@@ -197,7 +197,7 @@ public class ExpressionAssay {
     }
 	
 	@OneToMany(targetEntity=GelLane.class)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="assay_key")
     @OrderBy("laneSeq")
     public List<GelLane> getGelLanes() {

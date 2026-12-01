@@ -96,7 +96,7 @@ public class DiseaseModel {
 		joinColumns=@JoinColumn(name="disease_model_key"),
 		inverseJoinColumns=@JoinColumn(name="reference_key")
 		)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("year, jnumNumeric")
 	public List<Reference> getReferences() {
 		return references;

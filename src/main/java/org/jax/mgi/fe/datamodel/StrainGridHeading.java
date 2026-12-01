@@ -87,7 +87,7 @@ public class StrainGridHeading{
     }
 
     @OneToMany(targetEntity=StrainGridHeadingTerm.class)
-    @BatchSize(size=10)
+    //@BatchSize(size=10)
     @JoinColumn(name="heading_key")
     public List<StrainGridHeadingTerm> getHeadingTerms() {
     	return headingTerms;

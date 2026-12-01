@@ -23,7 +23,7 @@ public class StrainGridPopupRow {
 	private List<StrainGridPopupCell> cells;
 
     @OneToMany(targetEntity=StrainGridPopupCell.class)
-    @BatchSize(size=30)
+    //@BatchSize(size=30)
     @JoinColumn(name="row_key")
     @OrderBy("sequenceNum")
 	public List<StrainGridPopupCell> getCells() {
@@ -32,7 +32,7 @@ public class StrainGridPopupRow {
 
     @ManyToOne(targetEntity=Genotype.class)
     @JoinColumn(name="genotype_key")
-    @BatchSize(size=1)
+    //@BatchSize(size=1)
 	public Genotype getGenotype() {
 		return genotype;
 	}

@@ -54,7 +54,7 @@ public class DiseaseRowToMarker {
 	
 	@OneToMany (targetEntity=DiseaseRow.class)
 	@JoinColumn (name="disease_row_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	public List<DiseaseRow> getDiseaseRows() {
 		return diseaseRows;
 	}

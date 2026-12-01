@@ -173,7 +173,7 @@ public class RelatedMarker {
     }
 
     @OneToMany(targetEntity=RelatedMarkerProperty.class)
-    @BatchSize(size=250)
+    //@BatchSize(size=250)
     @JoinColumn(name="mrm_key")
     @OrderBy("sequenceNum")
     public List<RelatedMarkerProperty> getProperties() {

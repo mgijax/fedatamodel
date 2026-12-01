@@ -102,7 +102,7 @@ public class StrainMarker {
 
 	@OneToMany (targetEntity=StrainMarkerGeneModel.class)
 	@JoinColumn(name="strain_marker_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequence_num")
 	public List<StrainMarkerGeneModel> getGeneModels() {
 		return geneModels;

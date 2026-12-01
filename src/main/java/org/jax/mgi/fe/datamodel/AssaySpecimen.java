@@ -118,7 +118,7 @@ public class AssaySpecimen {
 	}
 
 	@OneToMany(targetEntity=SpecimenResult.class)
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@JoinColumn(name="specimen_key")
     @OrderBy("specimenResultSeq")
     public List<SpecimenResult> getSpecimenResults() {

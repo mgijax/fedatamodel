@@ -244,35 +244,35 @@ public class MappingExperiment {
 	}
 
 	@OneToMany (targetEntity=MappingFish.class)
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	@JoinColumn(name="experiment_key")
 	public List<MappingFish> getFishData() {
 		return fishData;
 	}
 
 	@OneToMany (targetEntity=MappingInSitu.class)
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	@JoinColumn(name="experiment_key")
 	public List<MappingInSitu> getInSituData() {
 		return inSituData;
 	}
 
 	@OneToMany (targetEntity=MappingCross.class)
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	@JoinColumn(name="experiment_key")
     public List<MappingCross> getCrossData() {
 		return crossData;
 	}
 
 	@OneToMany (targetEntity=MappingHybrid.class)
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	@JoinColumn(name="experiment_key")
     public List<MappingHybrid> getHybridData() {
 		return hybridData;
 	}
 
 	@OneToMany (targetEntity=MappingRIRC.class)
-	@BatchSize(size=300)
+	//@BatchSize(size=300)
 	@JoinColumn(name="experiment_key")
     public List<MappingRIRC> getRircData() {
 		return rircData;

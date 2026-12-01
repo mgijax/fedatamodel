@@ -82,14 +82,14 @@ public class SpecimenResult {
             joinColumns=@JoinColumn(name="specimen_result_key"),
             inverseJoinColumns=@JoinColumn(name="imagepane_key")
             )
-    @BatchSize(size=50)
+    //@BatchSize(size=50)
     public List<ImagePane> getImagepanes() {
         return imagepanes;
     }
 
 	@OneToMany (targetEntity=SpecimenResultCellType.class, fetch=FetchType.EAGER)
 	@JoinColumn(name="specimen_result_key")
-	@BatchSize(size=100)
+	//@BatchSize(size=100)
 	@OrderBy("sequenceNum")
     public List<SpecimenResultCellType> getCellTypes() {
         return cellTypes;

@@ -46,7 +46,7 @@ public class StrainGridCell {
 
     @ManyToOne(targetEntity=StrainGridHeading.class)
     @JoinColumn(name="heading_key")
-    @BatchSize(size=1)
+    //@BatchSize(size=1)
     public StrainGridHeading getGridHeading() {
     	return gridHeading;
     }
@@ -77,7 +77,7 @@ public class StrainGridCell {
     }
 
     @OneToMany(targetEntity=StrainGridPopupRow.class)
-    @BatchSize(size=30)
+    //@BatchSize(size=30)
     @JoinColumn(name="grid_cell_key")
     @OrderBy("sequenceNum")
     public List<StrainGridPopupRow> getPopupRows() {

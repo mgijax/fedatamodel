@@ -121,7 +121,7 @@ public class Annotation {
     }
 
     @OneToMany (fetch=FetchType.LAZY)
-    @BatchSize(size=100)
+    //@BatchSize(size=100)
     @JoinColumn(name="annotation_key")
     public List<AnnotationInferredFromID> getInferredFromList() {
         return inferredFromList;
@@ -136,7 +136,7 @@ public class Annotation {
     /** property handling
      */
     @OneToMany (fetch=FetchType.LAZY)
-    @BatchSize(size=100)
+    //@BatchSize(size=100)
     @JoinColumn(name="annotation_key")
     public List<AnnotationProperty> getPropertyList() {
         return propertyList;
@@ -259,7 +259,7 @@ public class Annotation {
 	joinColumns=@JoinColumn(name="annotation_key"),
 	inverseJoinColumns=@JoinColumn(name="header_term_key")
 	)
-    @BatchSize(size=100)
+    //@BatchSize(size=100)
     @OrderBy("abbreviation")
     public List<Term> getHeaders() {
 	return headers;

@@ -55,7 +55,7 @@ public class PhenoTableGenotype {
 	}
 
 	@OneToMany(targetEntity=PhenoTableProvider.class, fetch=FetchType.EAGER)
-	@BatchSize(size=250)
+	//@BatchSize(size=250)
 	@JoinColumn(name="phenotable_genotype_key")
         @OrderBy("sequenceNum")
 	public List<PhenoTableProvider> getPhenoTableProviders() {

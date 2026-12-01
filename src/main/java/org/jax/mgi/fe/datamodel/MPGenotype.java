@@ -69,7 +69,7 @@ public class MPGenotype {
 
 	@OneToMany(targetEntity=MPAnnotation.class)
 	@JoinColumn(name="mp_genotype_key")
-	@BatchSize(size=40)
+	//@BatchSize(size=40)
 	@OrderBy("sequence_num")
 	public List<MPAnnotation> getMpAnnotations() {
 		return mpAnnotations;
