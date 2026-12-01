@@ -4,20 +4,18 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
-import javax.persistence.OrderBy;
-import javax.persistence.Table;
-import javax.persistence.Transient;
-
 import org.hibernate.annotations.BatchSize;
-import org.hibernate.annotations.WhereJoinTable;
+import org.hibernate.annotations.SQLJoinTableRestriction;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 /**
  * Antibody
@@ -262,11 +260,11 @@ public class Antibody {
 	joinColumns=@JoinColumn(name="antibody_key"),
 	inverseJoinColumns=@JoinColumn(name="reference_key")
 	)
-    @WhereJoinTable(clause = "qualifier = 'Related'")
-    @BatchSize(size=200)
+    @SQLJoinTableRestriction("qualifier = 'Related'")
+    @BatchSize(size = 200)
     @OrderBy("year, jnumNumeric")
     public List<Reference> getRelatedReferences() {
-	return relatedReferences;
+        return relatedReferences;
     }
     public void setRelatedReferences(List<Reference> relatedReferences) {
 	this.relatedReferences = relatedReferences;
@@ -277,11 +275,11 @@ public class Antibody {
 	joinColumns=@JoinColumn(name="antibody_key"),
 	inverseJoinColumns=@JoinColumn(name="reference_key")
 	)
-    @WhereJoinTable(clause = "qualifier = 'Primary'")
-    @BatchSize(size=10)
+    @SQLJoinTableRestriction("qualifier = 'Primary'")
+    @BatchSize(size = 10)
     @OrderBy("year, jnumNumeric")
     public List<Reference> getPrimaryReferences() {
-	return primaryReferences;
+        return primaryReferences;
     }
     public void setPrimaryReferences(List<Reference> primaryReferences) {
 	this.primaryReferences = primaryReferences;

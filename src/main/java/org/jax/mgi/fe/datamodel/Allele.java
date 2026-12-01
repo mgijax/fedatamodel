@@ -6,20 +6,20 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
-import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
-import javax.persistence.OrderBy;
-import javax.persistence.PrimaryKeyJoinColumn;
-import javax.persistence.SecondaryTable;
-import javax.persistence.SecondaryTables;
-import javax.persistence.Table;
-import javax.persistence.Transient;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.OrderBy;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.SecondaryTable;
+import jakarta.persistence.SecondaryTables;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.Filter;
@@ -33,6 +33,8 @@ import org.jax.mgi.fe.datamodel.phenotype.DiseaseTableDisease;
 import org.jax.mgi.fe.datamodel.phenotype.DiseaseTableGenotype;
 import org.jax.mgi.fe.datamodel.phenotype.PhenoTableGenotype;
 import org.jax.mgi.fe.datamodel.phenotype.PhenoTableSystem;
+import org.hibernate.annotations.SecondaryRow;
+import org.hibernate.annotations.SecondaryRows;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -51,10 +53,15 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
     		@PrimaryKeyJoinColumn(name="allele_key", referencedColumnName="allele_key") } )
   }
 )
-//IMPORTANT this annotation forces inner join on the secondary table and ASSUMES there is an entry for every allele
-@org.hibernate.annotations.Tables({
-	@org.hibernate.annotations.Table(appliesTo="allele_counts",optional=false),
-	@org.hibernate.annotations.Table(appliesTo="allele_imsr_counts",optional=false)
+////IMPORTANT this annotation forces inner join on the secondary table and ASSUMES there is an entry for every allele
+//@org.hibernate.annotations.Tables({
+//	@org.hibernate.annotations.Table(appliesTo="allele_counts",optional=false),
+//	@org.hibernate.annotations.Table(appliesTo="allele_imsr_counts",optional=false)
+//})
+
+@SecondaryRows({
+    @SecondaryRow(table = "allele_counts", optional = false),
+    @SecondaryRow(table = "allele_imsr_counts", optional = false)
 })
 
 @FilterDefs({

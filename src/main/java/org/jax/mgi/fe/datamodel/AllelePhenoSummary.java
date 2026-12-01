@@ -2,18 +2,16 @@ package org.jax.mgi.fe.datamodel;
 
 import java.util.Set;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 import org.hibernate.annotations.Filter;
 import org.hibernate.annotations.FilterDef;
-import org.hibernate.annotations.LazyCollection;
-import org.hibernate.annotations.LazyCollectionOption;
 
 /**
  * Base object alleles.  This is represented by a core in our flower schema.
@@ -72,7 +70,6 @@ public class AllelePhenoSummary {
     }
 
     @OneToMany (fetch=FetchType.EAGER)
-    @LazyCollection(LazyCollectionOption.FALSE)
 	@JoinColumn(name="allele_key")
     @Filter(
     		// This filter can be turned on to only select genotypes that have phenotype data

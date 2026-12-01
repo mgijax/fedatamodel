@@ -1,8 +1,8 @@
 package org.jax.mgi.fe.datamodel;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 /**
  * Is: a single probe id
  * Notes: This extends the accession id object, and inherits almost all of its methods from it.

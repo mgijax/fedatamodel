@@ -1,15 +1,12 @@
 package org.jax.mgi.fe.datamodel.phenotype;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToOne;
-import javax.persistence.Table;
-import javax.persistence.Transient;
-
-import org.hibernate.annotations.LazyCollection;
-import org.hibernate.annotations.LazyCollectionOption;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 /**
  *
@@ -55,7 +52,6 @@ public class PhenoTableProvider {
 	}
 
 	@OneToOne (targetEntity=PhenoTableCenter.class)
-	@LazyCollection(LazyCollectionOption.FALSE)
 	@JoinColumn(name="phenotyping_center_key")
 	public PhenoTableCenter getPhenotypingCenter() {
 		return phenotypingCenter;
@@ -66,7 +62,6 @@ public class PhenoTableProvider {
 	}
 
 	@OneToOne (targetEntity=PhenoTableCenter.class)
-	@LazyCollection(LazyCollectionOption.FALSE)
 	@JoinColumn(name="interpretation_center_key")
 	public PhenoTableCenter getInterpretationCenter() {
 		return interpretationCenter;

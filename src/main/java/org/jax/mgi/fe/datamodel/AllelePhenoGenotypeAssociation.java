@@ -1,14 +1,12 @@
 package org.jax.mgi.fe.datamodel;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToOne;
-import javax.persistence.Table;
-
-import org.hibernate.annotations.LazyCollection;
-import org.hibernate.annotations.LazyCollectionOption;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
 /**
  * AlleleGenotypeAssociation
@@ -25,8 +23,7 @@ public class AllelePhenoGenotypeAssociation {
 	private String qualifier;
 	
 	// ================= Getters and Setters ===================== //
-	@OneToOne (targetEntity=Genotype.class)
-	@LazyCollection(LazyCollectionOption.FALSE)
+	@OneToOne(targetEntity = Genotype.class, fetch = FetchType.EAGER)
 	@JoinColumn (name="genotype_key")
 	public Genotype getGenotype() {
 		return genotype;

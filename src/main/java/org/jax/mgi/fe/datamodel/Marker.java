@@ -9,30 +9,30 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 
-import javax.persistence.CollectionTable;
-import javax.persistence.Column;
-import javax.persistence.ElementCollection;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
-import javax.persistence.ManyToMany;
-import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
-import javax.persistence.OrderBy;
-import javax.persistence.PrimaryKeyJoinColumn;
-import javax.persistence.SecondaryTable;
-import javax.persistence.SecondaryTables;
-import javax.persistence.Table;
-import javax.persistence.Transient;
-
 import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.Filter;
 import org.hibernate.annotations.FilterDef;
 import org.hibernate.annotations.FilterDefs;
 import org.hibernate.annotations.FilterJoinTable;
+import org.hibernate.annotations.SecondaryRow;
 import org.jax.mgi.fe.datamodel.sort.SmartAlphaComparator;
+
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.OrderBy;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.SecondaryTable;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 /**
  * Marker
@@ -42,20 +42,20 @@ import org.jax.mgi.fe.datamodel.sort.SmartAlphaComparator;
 
 @Entity
 @FilterDefs({
-	@FilterDef(name="markerDetailRefs"),
-	@FilterDef(name="markerDetailMarkerInteractions"),
-	@FilterDef(name="onlyProteinSequences")
+    @FilterDef(name = "markerDetailRefs"),
+    @FilterDef(name = "markerDetailMarkerInteractions"),
+    @FilterDef(name = "onlyProteinSequences")
 })
-@Table(name="marker")
-@SecondaryTables ( {
-	@SecondaryTable (name="marker_counts", pkJoinColumns= {
-		@PrimaryKeyJoinColumn(name="marker_key", referencedColumnName="marker_key") } )
-} )
-//IMPORTANT this annotation forces inner join on the secondary table and ASSUMES there is an entry for every marker
-@org.hibernate.annotations.Tables({
-	@org.hibernate.annotations.Table(appliesTo="marker_counts",optional=false)
-})
-//@Cache(usage = CacheConcurrencyStrategy.READ_ONLY)
+@Table(name = "marker")
+@SecondaryTable(
+    name = "marker_counts",
+    pkJoinColumns = {
+        @PrimaryKeyJoinColumn(name = "marker_key", referencedColumnName = "marker_key")
+    }
+)
+// IMPORTANT: Assumes every marker has a corresponding row in marker_counts.
+@SecondaryRow(table = "marker_counts", optional = false)
+// @Cache(usage = CacheConcurrencyStrategy.READ_ONLY)
 public class Marker {
 
 	private MarkerFlags flags;

@@ -1,9 +1,9 @@
 package org.jax.mgi.fe.datamodel;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 /** one name:value property for a relationship where one marker is related
  * to another marker.  A RelatedMarker object can have a list of these.

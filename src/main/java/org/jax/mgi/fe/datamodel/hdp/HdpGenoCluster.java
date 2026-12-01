@@ -2,20 +2,20 @@ package org.jax.mgi.fe.datamodel.hdp;
 
 import java.util.List;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.persistence.Transient;
-
 import org.hibernate.annotations.BatchSize;
-import org.hibernate.annotations.Where;
+import org.hibernate.annotations.SQLRestriction;
 import org.jax.mgi.fe.datamodel.Genotype;
 import org.jax.mgi.fe.datamodel.Marker;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 /**
  * Base object for geno clusters in the HDP grid drill down.
@@ -104,7 +104,7 @@ public class HdpGenoCluster {
 	 * annot key 1012 is human marker to disease
 	 *  annot key 1013 is phenotypic human marker to disease
 	 */
-    @Where(clause = "annotation_type IN (1005) AND term_type='term'" )
+	@SQLRestriction("annotation_type IN (1005) AND term_type = 'term'")
 	@BatchSize (size=200)
 	public List<HdpGenoClusterAnnotation> getDiseases() {
 		return diseases;
@@ -118,7 +118,7 @@ public class HdpGenoCluster {
 	@OneToMany (targetEntity=HdpGenoClusterAnnotation.class)
 	@JoinColumn(name="hdp_genocluster_key")
 	// annot key 1002 is MP -> genotype
-    @Where(clause = "annotation_type = 1002 AND term_type='term'" )
+	@SQLRestriction("annotation_type = 1002 AND term_type='term'" )
 	@BatchSize (size=200)
 	public List<HdpGenoClusterAnnotation> getMpTerms() {
 		return mpTerms;
